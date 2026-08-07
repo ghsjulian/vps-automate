@@ -116,29 +116,40 @@ An SSH Public Key on your local machine (cat ~/.ssh/id_ed25519.pub or id_rsa.pub
 ## 🚀 Quick Start Guide
 
 Step 1: SSH into your fresh server as root
-Bash
+```bash
 ssh root@<YOUR_SERVER_IP>
+```
+
 Step 2: Download or Clone the Repository
-Bash
+
+```bash
 git clone [https://github.com/your-username/vps-deployment-suite.git](https://github.com/your-username/vps-deployment-suite.git)
 cd vps-deployment-suite
+```
+
 Step 3: Configure Environment Variables
 Open the deployment script and update your configuration options:
 
-Bash
+```bash
 nano deploy.sh
+```
+
 Ensure you paste your SSH key inside the variable:
 
-Bash
+```bash
 NEW_USER="deployer"
 SSH_PUBLIC_KEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... user@example.com"
 TIMEZONE="UTC"
+```
+
 Step 4: Execute the Suite
 Make the script executable and run it:
 
-Bash
+```bash
 chmod +x deploy.sh
 ./deploy.sh
+```
+
 🧪 Post-Installation Verification
 ⚠️ CRITICAL: Do NOT close your active root session until you verify access from a new terminal tab!
 
@@ -146,23 +157,17 @@ Open a new terminal tab on your local machine.
 
 Test SSH connection using your newly created user:
 
-Bash
+```bash
 ssh deployer@<YOUR_SERVER_IP>
-Test sudo access:
+```
 
-Bash
-sudo apt update
-Verify Docker permissions without sudo:
-
-Bash
-docker ps
 
 ---
 
 ## 📁 Repository Structure
 
 
-Plaintext
+```text
 .
 ├── deploy.sh             # Main entry point execution script
 ├── config/
@@ -170,6 +175,10 @@ Plaintext
 │   └── fail2ban.local    # Custom jail configuration for Fail2ban
 ├── LICENSE               # MIT License
 └── README.md             # Project documentation
+```
+
+---
+
 ## 🔒 Security Best Practices
 Keep Private Keys Safe: Never share your private SSH key (id_ed25519 / id_rsa).
 
